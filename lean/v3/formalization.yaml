@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The Unfair 0–1 Polynomial Conjecture for Trinomial Factors
+  description: >-
+    Let two monic real polynomials with nonnegative coefficients have a product
+    with all coefficients in {0,1}. If one factor has exactly three nonzero
+    terms, both factors have all coefficients in {0,1}. A single coordinate
+    in a power basis gives both an integral divisor and two progressions
+    in the support of the product. Reversing the divisor gives a second
+    binary polynomial. Comparing two columns of the two products rules
+    out a fractional coefficient in the trinomial.
+    It also proves that two independent, finitely supported integer-valued
+    random variables are each uniform on their support if their sum is uniform
+    on its support and either variable takes exactly three values of positive
+    probability.
+  authors:
+  - Alessandro Baravelli
+  responsible_maintainers:
+  - Alessandro Baravelli
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [11C08, 11B83]
+sources:
+- title: The Unfair 0–1 Polynomial Conjecture for Trinomial Factors (version 3)
+  type: paper
+  contributors:
+  - name: Alessandro Baravelli
+    role: Hexagon submitter
+  id: https://hexagonmath.org/2611.00674v3
+  location: paper/v3.tex in this repository, Theorem 1 and the opening probability question
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Sections 1–3 give the algebraic proof using reversal and a divided difference.
+- title: The Unfair 0–1 Polynomial Conjecture for Trinomial Factors (version 2)
+  type: paper
+  contributors:
+  - name: Alessandro Baravelli
+    role: Hexagon submitter
+  id: https://hexagonmath.org/2611.00674v2
+  location: Theorem 1
+  relationship: independently-proves
+  note: Same result. Version 3 replaces the Fourier argument with a proof by reversal.
+  license: CC-BY-4.0
+- title: On the factorization of polynomials with small Euclidean norm
+  type: paper
+  authors: [Michael Filaseta]
+  id: https://people.math.sc.edu/filaseta/papers/factorpaper.pdf
+  location: Lemma 3
+  relationship: adapts
+  note: The proof of binary_reflect_factor permits reflection at a prescribed degree bound.
+related_formalizations:
+- id: https://github.com/esonde/unfair-polynomials-conjecture/tree/7241a53bed334df9cf8ef635d51e32ae29706a9e/lean/v2
+  relationship: adapts
+  note: >-
+    The two public statements are unchanged. The normalization, integrality
+    and probability arguments were copied locally and adapted. No v2 module
+    is imported and the Fourier proof is absent.
+- id: https://github.com/esonde/unfair-polynomials-conjecture/tree/7241a53bed334df9cf8ef635d51e32ae29706a9e/lean/v1
+  relationship: other
+  note: The first proof used polynomial approximation. Its shared preliminaries reached v3 through v2.
+status:
+  scope: >-
+    The polynomial theorem has arbitrary exponents and cofactor degree.
+    The probability statement holds on any probability space. Lemma 2 is
+    proved for arbitrary real formal power series satisfying its hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    models: [GPT-6.3 Astra]
+    tool_setup: Lean 4, mathlib, Lake and Comparator
+    prompting_notes: >-
+      Alessandro Baravelli used OpenAI Codex (GPT-6.3 Astra) to generate
+      the proof, manuscript and Lean formalization for version 3.
+  notes: >-
+    The model designation follows the tools listed on Hexagon for version 3.
+    Individual identities were also checked with Python and Z3 during
+    development. The Lean proof uses neither tool as an oracle. Earlier
+    AI-assisted material is identified in related_formalizations.
+fidelity:
+  divergences: >-
+    Both compared theorems have the hypotheses and conclusions of the
+    manuscript. In Section 2, Lean multiplies equation (2) by X^((d-1)r)
+    to work in integer polynomials. It uses the same last coordinate for
+    the minimal polynomial and for every monomial of degree less than d.
+    In Lemma 2 the sequence lam gives the coefficients in equation (7).
+    Lean evaluates the sum coefficientwise in real formal power series.
+    No extra hypotheses are needed.
+review:
+  status: self-assessed
+  notes: >-
+    Codex checked the statements against the manuscript, rebuilt the project
+    in isolation, inspected the transitive axioms and ran Comparator with
+    the default kernel and all five bundled external checkers.
+    No independent human review of this Lean version is claimed.
+alignment:
+  namespace: UnfairTrinomial
+  statements:
+  - source: Version 3, Theorem 1
+    lean: UnfairTrinomial.trinomial_factor
+    module: Solution
+    status: proved
+    note: The first factor is the trinomial. Commutativity permits either ordering.
+  - source: Version 3, opening probability question
+    lean: UnfairTrinomial.uniform_of_independent_random_variables
+    module: Solution
+    status: proved
+    note: Support consists of integers with positive mass. Either support can have size three.

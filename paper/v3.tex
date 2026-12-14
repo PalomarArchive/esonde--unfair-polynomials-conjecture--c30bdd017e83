@@ -1,0 +1,382 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,needspace}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=146mm,textheight=230mm,centering,headsep=6mm,footskip=10mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[The unfair 0--1 conjecture for trinomial factors]{The unfair 0--1 polynomial conjecture\\ for trinomial factors}
+\author[Alessandro Baravelli]{Contributed by Alessandro Baravelli}
+\hypersetup{pdftitle={The unfair 0-1 polynomial conjecture for trinomial factors},pdfauthor={Alessandro Baravelli (contributor)},pdfsubject={An algebraic proof by reversal}}
+\begin{document}
+
+\begin{abstract}
+Let $A$ and $B$ be monic polynomials with nonnegative real coefficients.
+We prove that if $AB$ is a $0$--$1$ polynomial and $A$ is a trinomial,
+then both factors are $0$--$1$ polynomials. In a counterexample we could
+take $A=1+ax^r+x^m$ with $0<a<1$. The product of all conjugates of $A$
+divides $AB$ in $\mathbb Z[x]$. Reversing this divisor gives a second
+$0$--$1$ polynomial. Comparing the two forces the intermediate coefficients
+of the minimal polynomial of $-a$ to be all zero or all one. In either
+case the norm of $a$ would be a nonzero integer of absolute value less
+than one.
+\end{abstract}
+\maketitle
+
+Suppose $X$ and $Y$ are independent integer-valued random variables with
+finite support. If $X+Y$ is uniform on its support, must each summand be
+uniform on its own support? Ghidelli~\cite[\S1]{ghidelli} traces this
+question to G.~Letac around 1969. We give an affirmative answer when
+one summand takes exactly three values.
+
+The equivalent polynomial statement is a case of the unfair 0--1
+conjecture~\cite{mo}. Call a polynomial \emph{binary} if its coefficients
+belong to $\{0,1\}$.
+
+\begin{theorem}\label{main}
+Let $A,B\in\mathbb R[x]$ be monic with nonnegative coefficients.
+If $AB$ is binary and $A$ has exactly three nonzero terms, then
+$A$ and $B$ are binary.
+\end{theorem}
+
+To see the equivalence, translate each support to start at zero and divide
+each probability generating polynomial by its leading coefficient. The
+result is binary exactly when the distribution is uniform on its support.
+By independence the polynomial for $X+Y$ is the product of those for $X$
+and $Y$, even after normalization.
+Conversely, $A/A(1)$ and $B/B(1)$ give the two distributions.
+
+For exponents $0,r,m$, Ghidelli~\cite[Theorem~1.2]{ghidelli} proved the
+case $(r,m)=(2,5)$. Hare's computations~\cite{hare} for factors of
+degree at most $15$ include $(3,5)$. For $r=2$, Dvorsky's combined
+theorem~\cite[Theorem~1.1]{dvorsky} covers $m\ge7$, using a companion
+manuscript~\cite{companion} for odd $7\le m\le339$. Kenjaev~\cite[Theorem~1.2]{kenjaev}
+treated $r=3$ with $3\nmid m$.
+
+In a counterexample we may take $A=1+ax^r+x^m$ with $0<a<1$ and
+$r<m-r$. Reversing $A$ alone destroys binarity. Reversing the product
+of all its conjugates preserves binarity and subtracts the trace of $a$
+from the coefficient of $x^r$. We show that every intermediate
+coefficient of the minimal polynomial of $-a$ equals this trace.
+
+\section{Reversing a factor}
+
+Remove any initial powers of $x$ from the factors and write $C=AB$.
+Since $B$ is monic, each coefficient of $A$ contributes its full value
+to some coefficient of $C$ and is therefore at most one. Likewise for $B$.
+The constant terms multiply to one, so both are one. Write
+\begin{equation}\label{basic}
+ A=1+ax^r+x^m,\qquad c_n=b_n+a b_{n-r}+b_{n-m},
+\end{equation}
+where $0<r<m$ and $b_n,c_n$ denote the coefficients of $B,C$. All
+coefficient sequences are extended by zero outside their ranges.
+
+If $a=1$, division of $C$ by the monic integer polynomial $A$ gives
+$B\in\mathbb Z[x]$, so $B$ is binary.
+Suppose $0<a<1$. Then $c_r=b_r+a=1$, so $b_r=1-a>0$.
+This rules out $m=2r$, for then $c_m\ge 1+a b_r>1$.
+
+Write $R^*(x)=x^{\deg R}R(1/x)$ for the reversal of $R$. By reversing
+both factors if necessary, take $s=m-r>r$. Reversing $A$ alone moves
+$ax^r$ to $ax^s$, leaving the nonintegral coefficient $1-a$ at $x^r$ in $A^*B$.
+
+Reversing an integer factor of $C$, however, preserves binarity
+\cite[Lemma~3]{filaseta}. Indeed, write $C=NH$ with $N,H\in\mathbb Z[x]$
+and put $J=N^*H$. Then $JJ^*=CC^*$ and $J(1)=C(1)$. Comparing the
+coefficients of $x^{\deg C}$ in the first identity gives
+\[
+ \sum_n j_n^2=\sum_n c_n^2=C(1)=\sum_n j_n,\qquad j_n=[x^n]J.
+\]
+Thus $\sum_n j_n(j_n-1)=0$. By integrality each term is nonnegative,
+so $J$ is binary.
+
+\section{The product of the conjugates}\label{minimal}
+
+The roots of $A$ are algebraic integers since they are roots of $C$.
+By Vi\`ete's formulas, so is $a$. Let $a_1=a,\ldots,a_d$ be its conjugates.
+The minimal polynomial of $t=-a$ is
+\[
+ M(z)=\prod_{i=1}^d(z+a_i)\in\mathbb Z[z],
+\]
+and $d\ge2$ since $-1<t<0$. Put $U=1+x^m$ and $y=U/x^r$. Then
+$A=x^r(y-t)$, and the factor we wish to reverse is
+\[
+ N=\prod_{i=1}^d(U+a_i x^r)=x^{dr}M(y)\in\mathbb Z[x].
+\]
+We need to show that $N$ divides $C$. The same calculation will also
+locate two arithmetic progressions in the support of $C$.
+
+Monic division by $A$ gives $B\in\mathbb Z[t][x]$. Let $L$ extract the
+last coordinate in the power basis of $\mathbb Z[t]$,
+\[
+ L(u_0+u_1t+\cdots+u_{d-1}t^{d-1})=u_{d-1}.
+\]
+Extend $L$ coefficientwise to Laurent polynomials in $x$, so that factors
+in $\mathbb Z[x,x^{-1}]$ pass through $L$. For $f\in\mathbb Z[z]$ of
+degree at most $d$, the divided difference
+\[
+ \frac{f(y)-f(z)}{y-z}
+\]
+has degree at most $d-1$ in $z$, with coefficient $[z^d]f$ at $z^{d-1}$.
+Thus, on setting $z=t$ and using $x^r(y-t)B=C$, we obtain
+\begin{equation}\label{projection}
+ x^r\bigl(f(y)L(B)-L(f(t)B)\bigr)
+ = C\,L\left(\frac{f(y)-f(t)}{y-t}\right)
+ = C\,[z^d]f.
+\end{equation}
+
+First take $f=M$. Since $M(t)=0$ and $M$ is monic, multiplication
+by $x^{(d-1)r}$ gives
+\[
+ N L(B)=x^{(d-1)r}C.
+\]
+Since $N(0)=1$, $N$ is coprime to $x$ and hence divides $C$ in $\mathbb Z[x]$.
+Writing $C=NH$, we have $L(B)=x^{(d-1)r}H$ and $H(0)=1$.
+
+Now take $f(z)=z^{d-1-h}$ for $0\le h<d$. The right side
+of \eqref{projection} vanishes, so
+\[
+ L(t^{d-1-h}B)=y^{d-1-h}L(B)=x^{hr}U^{d-1-h}H.
+\]
+Since $U(0)=H(0)=1$, the coefficient of $x^{hr}$ gives $L(t^{d-1-h}b_{hr})=1$.
+Hence $b_{hr}>0$ by nonnegativity. Its contributions at $hr$, $(h+1)r$
+and $m+hr$ in \eqref{basic} force
+\begin{equation}\label{ones}
+ c_{hr}=1\quad(0\le h\le d),\qquad
+ c_{m+hr}=1\quad(0\le h<d).
+\end{equation}
+
+\Needspace{10\baselineskip}
+To compare $C$ with $J=N^*H$, write
+\[
+ G(z)=z^d M(1/z)=\prod_{i=1}^d(1+a_i z).
+\]
+Since $(U+a_i x^r)^*=U+a_i x^s$, Section~1 gives two binary polynomials
+\begin{equation}\label{reverse}
+ C=U^dH\,G(x^r/U),\qquad J=U^dH\,G(x^s/U).
+\end{equation}
+Since $r<s$ and $H(0)=1$, the coefficients at $r$
+differ by the trace of $a$,
+\[
+ \eps:=1-j_r=c_r-j_r=[z]G=\sum_i a_i\in\{0,1\}.
+\]
+
+It suffices to show that $[z^h]G=\eps$ for every $1\le h<d$.
+Indeed, writing $q=\prod_i a_i\in\mathbb Z$ for the norm of $a$, we would have
+\[
+ M(z)=z^d G(1/z)=z^d+\eps(z^{d-1}+\cdots+z)+q.
+\]
+Evaluating at $-a$ gives $-q=(-a)^d+\eps\sum_{i=1}^{d-1}(-a)^i$.
+For $\eps=0$ this is a single power of $-a$. For $\eps=1$ it is an
+alternating sum beginning with $-a$, with terms strictly decreasing in
+absolute value. In either case $0<|q|\le a<1$, impossible for an integer.
+
+Since $\eps$ is zero or one, the desired equalities say that $G$ agrees
+with the geometric series $1/(1-\eps z)$ through degree $d-1$.
+Taking reciprocals, we are left to prove
+\begin{equation}\label{target}
+ F(z)\equiv1-\eps z\pmod{z^d},\qquad F=1/G.
+\end{equation}
+
+\section{A coefficient rigidity lemma}\label{compare}
+
+By \eqref{reverse}, $C F(x^r/U)=J F(x^s/U)=U^dH$.
+We shall use the progressions \eqref{ones} together with the bounds
+\begin{equation}\label{support}
+ c_s=0,\qquad c_{n-r}\le c_n+c_{n-m}\qquad(n\in\mathbb Z).
+\end{equation}
+Indeed, $c_m=b_m+a b_s+b_0\le1$ and $b_0=1$ force $b_s=0$.
+Thus $c_s=a b_{s-r}<1$.
+If $c_{n-r}=1$, then $b_{n-r}+b_{n-r-m}=1-a b_{n-2r}>0$,
+so at least one of $c_n,c_{n-m}$ is positive. Below $m$ the inequality reads
+$c_{n-r}\le c_n$. Starting at $s=m-r$ gives $c_{m-\ell r}=0$ for every $\ell\ge1$.
+
+The following lemma now gives \eqref{target} and completes the proof of
+Theorem~\ref{main}.
+
+\begin{lemma}\label{rigidity}
+For integers $0<r<s$ and $d\ge2$, put $m=r+s$ and $U=1+x^m$.
+Let $C,J$ be binary polynomials with $C$ satisfying \eqref{ones}
+and \eqref{support}. Suppose $F\in\mathbb R[[z]]$ satisfies
+\[
+ F(0)=1,\qquad C F(x^r/U)=J F(x^s/U).
+\]
+Then $F(z)\equiv1-\eps z\pmod{z^d}$, where $\eps=1-j_r$.
+\end{lemma}
+
+\begin{proof}
+Suppose the congruence fails. Write
+\[
+ F(z)=1-\eps z-\sum_{i\ge k}\lambda_i z^i,\qquad
+ 1\le k<d,\quad \lambda_k\ne0.
+\]
+Multiply the given identity by $U^\eps$ to clear the denominator of
+the linear term. The contributions of $1-\eps z$ become
+\[
+ \widetilde C=(U-x^r)^\eps C,\qquad \widetilde J=(U-x^s)^\eps J.
+\]
+Subtracting gives
+\begin{equation}\label{diff}
+ D:=\widetilde J-\widetilde C
+ =\sum_{i\ge k}\lambda_i U^{\eps-i}\bigl(x^{is}J-x^{ir}C\bigr).
+\end{equation}
+
+\Needspace{7\baselineskip}
+Write $D_n=[x^n]D$. The coefficients of the two adjusted products are
+\[
+ \tilde c_n=c_n+\eps(c_{n-m}-c_{n-r}),\qquad
+ \tilde j_n=j_n+\eps(j_{n-m}-j_{n-s}).
+\]
+Thus $D_r=j_r-(1-\eps)=0$. But $D$ starts at $u=kr$ with
+$D_u=-\lambda_k$ since $r<s$ and $c_0=1$. In particular $k\ge2$
+and $\lambda_k$ is an integer. Also \eqref{support} gives
+$\tilde j_n=\tilde c_n\ge0$ for $n<u$.
+
+The term $\lambda_k$ contributes again at $u+m$, with a factor
+$k-\eps$ from $[x^m]U^{\eps-k}=\eps-k$. To use this factor we must
+determine the sign of $\lambda_k$ and eliminate the later coefficients.
+
+The identity $u+m=(k+1)r+s$ suggests pairing the degrees $hr$ and
+$hr+s$. This puts $u$ and $u+m$ in consecutive columns.
+
+\Needspace{8\baselineskip}
+\medskip
+\noindent\emph{The two columns.}
+For $h\ge1$, only indices $i\le h$ in \eqref{diff} contribute to column $h$.
+Indeed, if $i>h$, both $ir$ and $is$ exceed $hr$. At $hr+s$ the $J$ term
+still vanishes since $is>hr+s$, and the remaining exponent on the $C$ side is
+\[
+ hr+s-ir=m-(i-h+1)r<m.
+\]
+Only the constant term of $U^{\eps-i}$ can contribute, and the coefficient
+of $C$ at this index vanishes by \eqref{support}. Thus only $\lambda_k$
+and $\lambda_{k+1}$ can occur in the following columns.
+\[
+ \begin{array}{c|ccc}
+ & h<k & h=k & h=k+1\\ \hline
+ D_{hr} & 0 & D_u & D_{u+r}\\
+ D_{hr+s} & 0 & D_{u+s} & D_{u+m}
+ \end{array}
+\]
+For $2\le h\le k+1$ all three coefficients of $C$ in $\tilde c_{hr+s}$
+equal one by \eqref{ones}, since $hr+s=(h-1)r+m$. Thus $\tilde c_{hr+s}=1$ and
+\begin{equation}\label{lower}
+ D_{hr+s}=j_{hr+s}-1+\eps(j_{(h-1)r}-j_{hr})
+ \le\eps(j_{(h-1)r}-j_{hr}).
+\end{equation}
+
+For columns $k$ and $k+1$, write $v=u+s-ks$ and $w=u+r-ks$ for the
+indices of $J$ that occur off the diagonal. We obtain
+\begin{equation}\label{four}
+ \begin{pmatrix}D_u&D_{u+r}\\ D_{u+s}&D_{u+m}\end{pmatrix}
+ =
+ \lambda_k\begin{pmatrix}-1&j_w-1\\
+ j_v&k-1-\eps+j_{w+s}\end{pmatrix}
+ +\lambda_{k+1}\begin{pmatrix}0&-1\\0&j_w\end{pmatrix}.
+\end{equation}
+For $p=0,r,s,m$, the $J$ term in the first matrix gives $j_{u+p-ks}$
+since $u+p-ks<m$. The $C$ term gives $c_0=1$, $c_r=1$, $c_s=0$ and
+\[
+ [x^m]U^{\eps-k}C=c_m+(\eps-k)c_0=1+\eps-k.
+\]
+Subtracting the last value from $j_{u+m-ks}=j_{w+s}$ gives the lower right
+entry. For $\lambda_{k+1}$ only column $k+1$ contributes, with entries
+$-c_0=-1$ and $j_{u+m-(k+1)s}-c_s=j_w$.
+
+\medskip
+\noindent\emph{The sign of $\lambda_k$.}
+We claim that
+\begin{equation}\label{sign}
+ j_u=0,\qquad \lambda_k\ge1,\qquad k>1+\eps.
+\end{equation}
+For $\eps=0$ this follows from $j_u-1=-\lambda_k\ne0$.
+
+Suppose $\eps=1$. The columns before $k$ are zero, so \eqref{lower} gives
+$j_{hr}\le j_{(h-1)r}$ for $2\le h<k$. Since $j_r=0$, this proves
+$j_{hr}=0$ for $1\le h<k$.
+
+These zeros propagate backwards in steps of $s$. In fact, for
+$n+s<u$ the inequality $\tilde j_{n+s}\ge0$ reads
+\[
+ j_n\le j_{n+s}+j_{n-r}.
+\]
+Thus a step from $n+s$ to $n$ cannot increase the coefficient if
+$j_{n-r}=0$. Start at $hr$. At each new index $n=hr-\ell s$ with
+$\ell\ge1$, the index $n-r=(h-1)r-\ell s$ is negative if $h=1$ and
+belongs to the preceding progression otherwise. Induction on $h$ gives
+\[
+ j_{hr-\ell s}=0\qquad(1\le h<k,\ \ell\ge0).
+\]
+\Needspace{12\baselineskip}
+For $h=k$ the first step, from $u$ to $u-s$, is unavailable because
+we need $n+s<u$. Starting instead at $u-s$, we can still descend in
+steps of $s$ without increasing the coefficient. Thus
+\[
+ j_{u-m}=j_{(k-1)r-s}=0,\qquad j_{u-s}\ge j_{u-(k-1)s}=j_v .
+\]
+Now $\tilde c_u=c_{u-m}$ and $D_{u+s}\le-j_u$ by \eqref{lower}. The first
+column of \eqref{four} gives
+\[
+ j_u+\lambda_k=j_{u-s}+c_{u-m}\ge j_v,\qquad j_u+j_v\lambda_k\le0 .
+\]
+If $j_v=1$, these inequalities give $1\le j_u+\lambda_k\le0$.
+Thus $j_v=0$ and the second inequality gives $j_u=0$. The first now
+gives $\lambda_k=j_{u-s}+c_{u-m}\ge1$ since $\lambda_k\ne0$.
+For $k=2$ we would have $u-s=v$ and $u<m$, making both summands zero.
+This proves \eqref{sign}.
+
+\Needspace{18\baselineskip}
+\medskip
+\noindent\emph{Eliminating $\lambda_{k+1}$.}
+In the second column of \eqref{four}, the multipliers of $\lambda_{k+1}$
+are $-1$ and $j_w$. To cancel it, add $j_w$ times the upper entry to
+the lower one. The other term in the upper entry contributes
+$\lambda_k j_w(j_w-1)=0$. Using \eqref{sign} we obtain
+\begin{equation}\label{last}
+ D_{u+m}+j_w D_{u+r}=\lambda_k(k-1-\eps+j_{w+s})>j_{w+s}.
+\end{equation}
+
+We can bound the same expression from above using the two binary
+polynomials. Since $j_u=0$, \eqref{lower} at $h=k+1$ gives
+$D_{u+m}\le-\eps j_{u+r}\le0$. For the upper entry,
+\[
+ \tilde j_{u+r}=j_{u+r}+\eps(j_{u-s}-j_{u+r-s})\le j_{u+r}+\eps,\qquad
+ \tilde c_{u+r}=1+\eps(c_{u-s}-1)\ge1-\eps
+\]
+by \eqref{ones}. Adding the bounds for the two entries gives
+\[
+ D_{u+m}+D_{u+r}\le (1-\eps)(j_{u+r}-1)+\eps\le\eps .
+\]
+Since $j_w$ is binary, \eqref{last} uses either the lower entry or the
+column sum. Thus
+\[
+ D_{u+m}+j_wD_{u+r}
+ =(1-j_w)D_{u+m}+j_w(D_{u+m}+D_{u+r})\le\eps j_w.
+\]
+Finally, $ks>m$ and $ks>u$ give $w+s=u+m-ks<\min\{u,m\}$.
+Since $w+s<u$ we have $\tilde j_{w+s}\ge0$, and since $w+s<m$ this
+says $j_{w+s}\ge\eps j_w$. Together with \eqref{last} this yields
+\[
+ j_{w+s}<D_{u+m}+j_w D_{u+r}\le\eps j_w\le j_{w+s}.\qedhere
+\]
+\end{proof}
+
+\medskip
+{\small\noindent\textit{Provenance.}
+Alessandro Baravelli used \mbox{GPT-6.3 Astra} to develop the purely
+algebraic proof presented here. An earlier proof using Fourier series
+appears in \href{https://hexagonmath.org/2611.00674v2}{version~2}.\par}
+
+\begin{thebibliography}{9}
+\bibitem{dvorsky} A. Dvorsky, \emph{The unfair 0--1 polynomial problem and high-degree trinomials}, \arxiv{2608.19173v2}.
+\bibitem{companion} A. Dvorsky, \emph{Trinomials of the type $1+ax^2+x^k$ in the unfair 0--1 polynomial problem}, manuscript, version 4, 4 August 2026, as cited in \cite[ref.~4]{dvorsky}.
+\bibitem{filaseta} M. Filaseta, \href{https://people.math.sc.edu/filaseta/papers/factorpaper.pdf}{\emph{On the factorization of polynomials with small Euclidean norm}}, in \emph{Number Theory in Progress}, vol.~1, de Gruyter, Berlin, 1999, 143--163.
+\bibitem{ghidelli} L. Ghidelli, \emph{Progress on the unfair 0--1-polynomials conjecture using linear recurrences and numerical analysis}, 2022, \arxiv{2209.09843}.
+\bibitem{hare} K. G. Hare, \href{https://doi.org/10.1080/10586458.2025.2527786}{\emph{Computational progress on the unfair 0--1 polynomial conjecture}}, \emph{Experimental Mathematics}, published online 15 July 2025. Preprint \arxiv{2307.07363}.
+\bibitem{kenjaev} O. U. Kenjaev, \href{https://otakhonkenjaev.com/papers/zero-one-trinomials-b3/Kenjaev_trinomials_b3.pdf}{\emph{The trinomials $1+ax^3+x^k$ are not unfair factors of 0--1 polynomials}}, preprint, 12~October~2026.
+\bibitem{mo} MathOverflow, \href{https://mathoverflow.net/q/339137}{\emph{Why do polynomials with coefficients $0,1$ like to have only factors with $0,1$ coefficients?}}, question 339137, 2019.
+\end{thebibliography}
+\end{document}
